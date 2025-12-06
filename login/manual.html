@@ -1,0 +1,92 @@
+<!-- manual.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario y Técnico</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Manual de Usuario y Técnico - Sistema de Reservas de Mesas</h1>
+
+        <!-- MANUAL TÉCNICO -->
+        <h2>MANUAL TÉCNICO</h2>
+
+        <h3>1. Arquitectura del Sistema</h3>
+        <p>El sistema de reservas de mesas está diseñado con una arquitectura simple cliente-servidor:</p>
+
+        <strong>Frontend (Cliente):</strong>
+        <ul>
+            <li>contenido.view.php → Estructura de la página y formularios.</li>
+            <li>estilos.css y styles.css → Diseño y estilos visuales.</li>
+            <li>script.js → Lógica de interacción: reserva, liberar mesas y generar reportes.</li>
+        </ul>
+
+        <strong>Backend (Servidor):</strong>
+        <ul>
+            <li>cerrar.php → Manejo de cierre de sesión.</li>
+            <li>login.view.php → Integración con base de datos MySQL para guardar reservas permanentemente.</li>
+        </ul>
+
+        <strong>Datos en memoria:</strong>
+        <p>Actualmente, las mesas y reservas se manejan como arrays de JavaScript en script.js.</p>
+
+        <!-- MANUAL DE USUARIO -->
+        <h2>MANUAL DE USUARIO</h2>
+
+        <h3>1. Inicio del Sistema</h3>
+        <p>
+            Abrir el navegador web (Chrome, Firefox, Edge, Safari, etc.).<br>
+            Escribir la dirección: <strong>http://localhost/login/login.php</strong><br>
+            • Se mostrará la pantalla de inicio de sesión del administrador o usuario autorizado.<br>
+            • Ingresar el nombre de usuario y contraseña para acceder al sistema.<br>
+            • Presionar <strong>Iniciar Sesión</strong>.<br>
+            • Una vez autenticado, se accederá a la página principal del sistema: <strong>contenido.view</strong>.
+        </p>
+
+        <h3>2. Visualizar Mesas</h3>
+        <p>
+            La pantalla principal (contenido.view) muestra dos secciones:<br>
+            • <strong>Mesas Disponibles:</strong> Mesas libres que pueden ser reservadas.<br>
+            • <strong>Mesas Ocupadas:</strong> Mesas actualmente reservadas.
+        </p>
+
+        <h3>3. Realizar una Reserva</h3>
+        <ul>
+            <li>En el formulario de Realizar Reserva, completar los campos: Nombre, Apellido, Fecha, Hora y Número de mesa (1 al 12).</li>
+            <li>Presionar el botón <strong>Reservar Mesa</strong>.</li>
+            <li>La mesa seleccionada se moverá automáticamente a la sección de Mesas Ocupadas.</li>
+        </ul>
+
+        <h3>4. Reservar desde Mesas Disponibles</h3>
+        <ul>
+            <li>Presionar el botón <strong>Reservar</strong> directamente en la mesa deseada.</li>
+            <li>Completar los datos del cliente en el formulario y la mesa se marcará como ocupada.</li>
+        </ul>
+
+        <h3>5. Liberar una Mesa</h3>
+        <ul>
+            <li>En la sección “Mesas Ocupadas”, presionar <strong>Liberar</strong> en la mesa correspondiente.</li>
+            <li>La mesa volverá a aparecer en “Mesas Disponibles”.</li>
+        </ul>
+
+        <h3>6. Generar Reporte de Reservas</h3>
+        <ul>
+            <li>Presionar <strong>Generar Reporte</strong>.</li>
+            <li>Se mostrará un listado con: Número de mesa, Nombre del cliente, Fecha y hora de reserva.</li>
+            <li>Si no hay reservas, se mostrará el mensaje: “No hay reservas actuales”.</li>
+        </ul>
+
+        <h3>7. Cierre de Sesión</h3>
+        <ul>
+            <li>Presionar <strong>Cerrar Sesión</strong> para salir del sistema.</li>
+            <li>Redirige a la página de login o inicio (según tu implementación en cerrar.php).</li>
+        </ul>
+
+        <p><a href="http://localhost/login/contenido.php">Volver a la página principal</a></p>
+    </div>
+</body>
+</html>
+
